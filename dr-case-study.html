@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Lab to Clinic: Evaluating a Medical AI Model | Hitomi Hoshino</title>
+<meta name="description" content="Artifact 4: a case-study evaluation of Google's diabetic retinopathy deep learning system, from validation to real-world deployment, with a monitoring plan.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="name" href="index.html">Hitomi Hoshino</a><div class="links"><a href="index.html#about">About</a><a href="index.html#artifacts">Artifacts</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Artifact 4</div>
+  <h1>From Lab to Clinic: Evaluating a Medical AI Model Before and After Deployment</h1>
+  <div class="btns">
+    <a class="btn primary" href="DR_Case_Study_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+  </div>
+  <p class="toc"><a href="#introduction">Introduction</a><a href="#description">Description</a><a href="#objective">Objective</a><a href="#process">Process</a><a href="#tools">Tools</a><a href="#value">Value Proposition</a><a href="#unique">Unique Value</a><a href="#relevance">Relevance</a><a href="#references">References</a></p>
+</div></header>
+
+<main class="wrap">
+
+<section id="introduction">
+  <h2>Introduction</h2>
+  <p>A model that scores well in testing can still fail in the real world. Google's deep learning system for detecting diabetic retinopathy, a leading cause of preventable blindness, reached over 90% sensitivity and specificity in its published validation. But when it was used in clinics in Thailand, more than a fifth of images were rejected as ungradable. This artifact evaluates how the project was validated, where the evaluation fell short, and how I would monitor a similar system.</p>
+</section>
+
+<section id="description">
+  <h2>Description</h2>
+  <p>The artifact is a case-study report that follows the system from development to deployment. It covers data preparation, model choice, validation, performance metrics, ethical safeguards, and post-deployment results, then compares the project's approach with recommended ML practices.</p>
+  <h3>Key findings at a glance</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Practice</th><th>What the project did</th><th>Assessment</th></tr>
+    <tr><td>Data splits</td><td>80% training, 20% tuning, plus two separate held-out test sets</td><td class="pass">Strong</td></tr>
+    <tr><td>Labels</td><td>Each image graded 3–7 times by ophthalmologists; majority vote</td><td class="pass">Strong</td></tr>
+    <tr><td>Thresholds</td><td>High-sensitivity setting available for screening</td><td class="pass">Strong</td></tr>
+    <tr><td>Test data realism</td><td>Ungradable images excluded from testing</td><td class="fail">Gap</td></tr>
+    <tr><td>Metrics for imbalanced data</td><td>Sensitivity and specificity only; precision not reported (I estimated ~55% at the high-sensitivity setting)</td><td class="partial">Partial</td></tr>
+    <tr><td>Fairness reporting</td><td>No performance breakdown by subgroup or camera type</td><td class="partial">Partial</td></tr>
+    <tr><td>Monitoring</td><td>Specialist over-reads added in later deployment</td><td class="partial">Added late</td></tr>
+  </table></div>
+</section>
+
+<section id="objective">
+  <h2>Objective</h2>
+  <p>My goal was to understand how a real ML team validated its model and to identify which practices I would adopt or avoid. I chose a well-documented medical case because the stakes of a wrong prediction are high and both the lab results and the real-world results are published.</p>
+</section>
+
+<section id="process">
+  <h2>Process</h2>
+  <ol class="steps">
+    <li><b>Selected a documented end-to-end project.</b> I used the original JAMA validation study, a human-centered field study in 11 Thai clinics, and a later prospective study of 7,651 patients.</li>
+    <li><b>Summarized each stage.</b> I traced data preparation, model selection, validation, metrics, ethics, and deployment, checking figures against the original papers.</li>
+    <li><b>Ran my own calculations.</b> Because the paper reported only sensitivity and specificity, I estimated precision and F1 from the reported prevalence (7.8%) to show the cost of false positives on imbalanced data.</li>
+    <li><b>Compared with course practices</b> and identified where the project aligned with or departed from them.</li>
+    <li><b>Wrote a monitoring plan</b> covering ungradable-input rate, model–human agreement, subgroup metrics, data drift, and time to result.</li>
+  </ol>
+</section>
+
+<section id="tools">
+  <h2>Tools and Technologies Used</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Tool</th><th>How I used it</th></tr>
+    <tr><td>Peer-reviewed research (JAMA, The Lancet Digital Health, ACM CHI)</td><td>Primary sources for the case</td></tr>
+    <tr><td>Python</td><td>Estimated precision and F1 from published metrics</td></tr>
+    <tr><td>HTML/CSS</td><td>Formatted the report and exported it to PDF</td></tr>
+    <tr><td>Claude (Anthropic)</td><td>Helped locate sources, outline the report, and check calculations; I verified the figures and edited the text</td></tr>
+  </table></div>
+</section>
+
+<section id="value">
+  <h2>Value Proposition</h2>
+  <p class="pvp">This evaluation shows teams what to check before trusting a model's test score: whether the test data matches real conditions, whether the metrics fit imbalanced data, and how performance will be monitored after launch.</p>
+</section>
+
+<section id="unique">
+  <h2>Unique Value</h2>
+  <ul>
+    <li><b>Lab and real world side by side.</b> It connects published validation numbers to what actually happened in clinics.</li>
+    <li><b>Original analysis.</b> I calculated the precision and F1 the paper didn't report, which shows the real cost of false alarms.</li>
+    <li><b>Actionable monitoring plan.</b> It ends with specific metrics a team could track after deployment.</li>
+  </ul>
+</section>
+
+<section id="relevance">
+  <h2>Relevance</h2>
+  <p>Organizations are deploying AI in healthcare and other high-stakes fields, often based on impressive test results. Knowing how to question those results, and plan for real-world conditions, is a core skill for applied and forward-deployed AI engineers. It also matches my work on a federal healthcare program, where systems must perform reliably on real, imperfect data.</p>
+</section>
+
+<section id="references">
+  <h2>References</h2>
+  <ul>
+    <li>Beede, E., Baylor, E., Hersch, F., Iurchenko, A., Wilcox, L., Ruamviboonsuk, P., &amp; Vardoulakis, L. M. (2020). A human-centered evaluation of a deep learning system deployed in clinics for the detection of diabetic retinopathy. In <i>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</i> (pp. 1–12). ACM. https://doi.org/10.1145/3313831.3376718</li>
+    <li>Gulshan, V., Peng, L., Coram, M., Stumpe, M. C., Wu, D., Narayanaswamy, A., Venugopalan, S., Widner, K., Madams, T., Cuadros, J., Kim, R., Raman, R., Nelson, P. C., Mega, J. L., &amp; Webster, D. R. (2016). Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. <i>JAMA, 316</i>(22), 2402–2410. https://doi.org/10.1001/jama.2016.17216</li>
+    <li>Heaven, W. D. (2020, April 27). Google's medical AI was super accurate in a lab. Real life was a different story. <i>MIT Technology Review.</i></li>
+    <li>Ruamviboonsuk, P., Tiwari, R., Sayres, R., Nganthavee, V., Hemarat, K., . . . Webster, D. R. (2022). Real-time diabetic retinopathy screening by deep learning in a multisite national screening programme: A prospective interventional cohort study. <i>The Lancet Digital Health, 4</i>(4), e235–e244. https://doi.org/10.1016/S2589-7500(22)00017-6</li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="index.html">← Back to portfolio</a> · © 2026 Hitomi Hoshino</div></footer>
+</body>
+</html>
